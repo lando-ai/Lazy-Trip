@@ -1,0 +1,7 @@
+// GCJ02 conversion is required when mixing Gaode POIs and the WGS84 OSM basemap.
+const a=6378245,ee=.006693421622965943;
+function delta(lng,lat){const x=lng-105,y=lat-35;let dlat=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));let dlng=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));dlat+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;dlat+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;dlat+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;dlng+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;dlng+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;dlng+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;const rad=lat/180*Math.PI,s=Math.sin(rad),magic=1-ee*s*s;return {lat:dlat*180/((a*(1-ee))/(magic*Math.sqrt(magic))*Math.PI),lng:dlng*180/(a/Math.sqrt(magic)*Math.cos(rad)*Math.PI)};}
+export function toGcj(p){if(p.lng<72||p.lng>138||p.lat<.8||p.lat>56)return {lng:p.lng,lat:p.lat};const d=delta(p.lng,p.lat);return {lat:p.lat+d.lat,lng:p.lng+d.lng};}
+export function toWgs(p){const q=toGcj(p);return {lat:2*p.lat-q.lat,lng:2*p.lng-q.lng};}
+export function distance(a,b){const rad=Math.PI/180,dlat=(b.lat-a.lat)*rad,dlng=(b.lng-a.lng)*rad;return 6371000*2*Math.asin(Math.min(1,Math.sqrt(Math.sin(dlat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dlng/2)**2)));}
+export function validPoint(p){return p&&typeof p.id==='string'&&p.id.length<120&&typeof p.name==='string'&&p.name.length<200&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180;}

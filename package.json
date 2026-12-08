@@ -1,0 +1,20 @@
+{
+  "name": "lazytrip",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check engine.mjs && node --check providers.mjs && node --check agents.mjs && node --check storage.mjs && node --check geo.mjs && node --check weather.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "leaflet": "^1.9.4",
+    "mysql2": "^3.24.6",
+    "redis": "^6.3.1"
+  }
+}

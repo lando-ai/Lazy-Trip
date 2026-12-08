@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_BIND:-127.0.0.1}:5173:5173"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 5173
+      DATA_DIR: /app/data
+      AMAP_WEB_KEY: ${AMAP_WEB_KEY:-}
+      MAAS_CHAT_URL: ${MAAS_CHAT_URL:-}
+      MAAS_API_KEY: ${MAAS_API_KEY:-}
+      MAAS_MODEL: ${MAAS_MODEL:-}
+      MYSQL_URL: ${MYSQL_URL:-}
+      REDIS_URL: ${REDIS_URL:-}
+    volumes:
+      - lazytrip_data:/app/data
+    restart: unless-stopped
+volumes:
+  lazytrip_data:
